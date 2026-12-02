@@ -14,7 +14,7 @@
 ```bash
 cd servidor
 npm install
-npm run migrar      # atualiza a BD e define a palavra-passe das contas de teste (nabanda123)
+npm run migrar      # atualiza a BD e define a palavra-passe das contas de teste (23456789)
 node server.js      # http://localhost:3000
 npm test            # testes automáticos da API
 ```

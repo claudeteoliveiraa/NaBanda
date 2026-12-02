@@ -5,7 +5,7 @@
 const bcrypt = require('bcryptjs');
 const db = require('../db');
 
-const PASSWORD_DEMO = 'nabanda123';
+const PASSWORD_DEMO = '23456789';
 
 async function colunaExiste(tabela, coluna) {
   const [r] = await db.query(

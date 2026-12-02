@@ -1,7 +1,7 @@
 -- =====================================================================
 --  NaBanda — Dados de exemplo (correr depois do create.sql)
 --  As palavras-passe são marcadores: "npm run migrar" (backend) troca-as
---  pela palavra-passe de demonstração nabanda123.
+--  pela palavra-passe de demonstração 23456789.
 -- =====================================================================
 
 USE `nabanda_db`;

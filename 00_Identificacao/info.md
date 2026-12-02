@@ -44,5 +44,3 @@ morada digital; geolocalização; GPS; mapas; deep links; QR Code; Flutter; Node
 ## Resumo
 
 O NaBanda é uma aplicação móvel que transforma a localização GPS do telemóvel numa morada digital. Foi pensada para cidades onde muitas casas não têm uma morada formal, como acontece em vários bairros de Luanda, em Angola, e onde entregas, técnicos e visitas se perdem com frequência. Cada morada junta o ponto exato da entrada, referências escritas, fotografias e um código único (NAB-…). O utilizador organiza as suas moradas e as de outras pessoas em grupos (Família, Amigos, Trabalho) e partilha-as através de links temporários, QR Code ou deep links que abrem a morada diretamente na app. Para aumentar a precisão, a app combina várias leituras do GPS com estatística e o método de Monte Carlo. A solução usa Flutter, uma API REST em Node.js e uma base de dados MySQL, e funciona também sem internet.
-
-> ⚠️ Confirmar: ano curricular de cada elemento.

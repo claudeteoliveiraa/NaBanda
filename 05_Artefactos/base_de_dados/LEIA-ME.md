@@ -21,7 +21,7 @@
 ## Criar a base de dados do zero (opcional)
 
 Numa base de dados vazia: corre `create.sql` e depois `populate.sql`.
-⚠️ Não corras o `create.sql` na base de dados que a app já usa — ela já tem as tabelas e os dados.
+Atenção: não corras o `create.sql` na base de dados que a app já usa — ela já tem as tabelas e os dados.
 
 ## Resumo do modelo
 

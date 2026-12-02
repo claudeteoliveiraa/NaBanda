@@ -1,8 +1,6 @@
 import 'dart:math' as math;
 
-// =============================================================================
-//  Matemática Discreta — Estatística + Método de Monte Carlo aplicados ao GPS
-// =============================================================================
+// Estatística e método de Monte Carlo aplicados às leituras do GPS.
 //
 //  Problema: uma única leitura do GPS pode estar errada vários metros (prédios,
 //  árvores, interferências). Uma morada digital tem de apontar para a PORTA certa.
@@ -19,7 +17,6 @@ import 'dart:math' as math;
 //
 //  Este ficheiro não depende do Flutter nem do GPS, por isso é testado em
 //  test/estatistica_gps_test.dart com valores conhecidos.
-// =============================================================================
 
 /// Uma leitura do GPS: posição + precisão que o próprio telemóvel indica (metros).
 class LeituraGps {

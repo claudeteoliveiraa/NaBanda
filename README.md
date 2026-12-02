@@ -1,9 +1,9 @@
 # NaBanda — A tua localização, sempre por perto
 
-Aplicação móvel que transforma a localização GPS numa **morada digital**: o ponto exato da entrada, referências, fotografias, um código único (NAB-…), QR Code e partilha por deep link `nabanda://`.
+Aplicação móvel que transforma a localização GPS numa **morada digital**: o ponto exato da entrada, referências, fotografias, um código único (NAB-…), QR Code e partilha 
 
 **Grupo 01** — Claudete Oliveira (20250609) · José Luemba (20251276) · Silva Nlenvo (20251454) · Subhan Haji (20240686)
-Licenciatura em Engenharia Informática · IADE — Universidade Europeia · 2026-2027, 3.º semestre
+Licenciatura em Engenharia Informática 2026-2027, 3.º semestre
 
 ## 📄 Documentos
 

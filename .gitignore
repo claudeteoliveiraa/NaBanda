@@ -1,0 +1,17 @@
+# Gerados automaticamente / dependências (não vão para o GitHub)
+.DS_Store
+node_modules/
+build/
+.dart_tool/
+.idea/
+*.iml
+.flutter-plugins*
+android/.gradle/
+android/local.properties
+ios/Pods/
+ios/Flutter/ephemeral/
+ios/Flutter/Generated.xcconfig
+ios/Flutter/flutter_export_environment.sh
+05_Artefactos/servidor/uploads/*
+!05_Artefactos/servidor/uploads/.gitkeep
+.env

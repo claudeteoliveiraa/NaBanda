@@ -297,6 +297,15 @@ class ApiService {
     );
   }
 
+  /// Elimina a conta e todos os dados no servidor (RGPD). Pede a palavra-passe.
+  static Future<void> eliminarConta(String password) async {
+    await _pedido(
+      () => http.delete(Uri.parse('$baseUrl/api/auth/conta'),
+          headers: _cabecalhos(), body: jsonEncode({'password': password})),
+      protegido: false,
+    );
+  }
+
   // ---------- Moradas ----------
 
   /// GET /api/moradas -> moradas do utilizador autenticado

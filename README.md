@@ -13,10 +13,15 @@ Licenciatura em Engenharia Informática, 2026-2027, 3.º semestre
 | Relatório intermédio | em breve |
 | Relatório final | em breve |
 | Manual do utilizador | em breve |
-| Documentação REST | em breve |
-| Diagrama de classes | em breve |
-| Dicionário de Dados e Guia de Dados | em breve |
+| Documentação REST | [documentacao_rest.md](04_Documentacao_Tecnica/documentacao_rest.md) |
+| Diagrama de classes | [diagrama_classes.png](04_Documentacao_Tecnica/diagramas/diagrama_classes.png) |
+| Dicionário de Dados | [dicionario_de_dados.md](04_Documentacao_Tecnica/dicionario_de_dados.md) |
+| Guia de Dados (BD exemplo) | [guia_de_dados.md](04_Documentacao_Tecnica/guia_de_dados.md) |
+| Arquitetura da solução | [arquitetura.png](04_Documentacao_Tecnica/diagramas/arquitetura.png) |
 | Modelo conceptual e lógico da BD | [Conceptual](04_Documentacao_Tecnica/diagramas/modelo_conceptual.png) · [Lógico](04_Documentacao_Tecnica/diagramas/modelo_logico.png) |
+| Vídeo de demonstração | [demonstracao.mp4](03_Videos/demonstracao.mp4) |
+| Imagens do projeto | [02_Imagens](02_Imagens) |
+| Testes de usabilidade | [06_Dados_Investigacao](06_Dados_Investigacao) |
 
 ## Estrutura do repositório
 

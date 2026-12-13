@@ -12,6 +12,20 @@ const USER_COLS = (u) => u && ({ ...u });
 
 function q(sql, p = []) {
   const s = norm(sql);
+  // eliminar conta
+  if (s.startsWith('SELECT add_id, loc_id FROM moradadigital WHERE use_id')) return [estado.moradas.filter((m) => m.use_id === p[0]).map((m) => ({ add_id: m.add_id, loc_id: m.loc_id }))];
+  if (s.startsWith('SELECT sha_id FROM sharing WHERE use_id')) return [estado.partilhas.filter((x) => x.use_id === p[0] || p[1].includes(x.add_id)).map((x) => ({ sha_id: x.sha_id }))];
+  if (s.startsWith('SELECT pho_file_path FROM photograph WHERE use_id')) return [estado.fotos.filter((f) => f.use_id === p[0] || p[1].includes(f.loc_id))];
+  if (s.startsWith('DELETE FROM photograph WHERE use_id')) { estado.fotos = estado.fotos.filter((f) => !(f.use_id === p[0] || p[1].includes(f.loc_id))); return [{}]; }
+  if (s.startsWith('DELETE FROM moradadigital WHERE use_id')) { estado.moradas = estado.moradas.filter((m) => m.use_id !== p[0]); return [{}]; }
+  if (s.startsWith('DELETE FROM location WHERE loc_id IN')) { estado.locs = estado.locs.filter((l) => !p[0].includes(l.loc_id) || estado.moradas.some((m) => m.loc_id === l.loc_id)); return [{}]; }
+  if (s.startsWith('UPDATE address_group SET grp_parent_id = NULL WHERE use_id')) return [{}];
+  if (s.startsWith('DELETE FROM address_group WHERE use_id')) { estado.grupos = estado.grupos.filter((g) => g.use_id !== p[0]); return [{}]; }
+  if (s.startsWith('DELETE FROM user WHERE use_id')) {
+    estado.users = estado.users.filter((u) => u.use_id !== p[0]);
+    estado.sessoes = estado.sessoes.filter((x) => x.use_id !== p[0]); // ON DELETE CASCADE
+    return [{}];
+  }
   // user
   if (s.startsWith('INSERT INTO user (')) {
     if (estado.users.some((u) => u.use_email === p[1])) { const e = new Error('dup'); e.code = 'ER_DUP_ENTRY'; throw e; }
@@ -465,4 +479,27 @@ test('partilha temporária: link público, expira, revoga e conta consultas', as
 
   r = await request(app).get(`/api/moradas/${minha.add_id}/partilhas`).set('Authorization', `Bearer ${eu}`);
   assert.deepEqual(r.body.map((x) => x.estado), ['expirada', 'revogada']);
+});
+
+test('eliminar conta (RGPD): pede a palavra-passe e apaga tudo', async () => {
+  const hash = await bcrypt.hash('apagar123', 10);
+  const novoId = Math.max(...estado.users.map((u) => u.use_id)) + 1;
+  estado.users.push({ use_id: novoId, use_name: 'Apagar', use_email: 'apagar@x.com', use_password_hash: hash, use_verified: 1, use_failed_logins: 0, use_locked: 0 });
+  estado.grupos.push({ grp_id: 900, use_id: novoId, grp_parent_id: null, grp_name: 'Casa', grp_icon: 'casa', grp_color: 'vermelho', grp_order: 0 });
+  envelhecerCodigos();
+  const t = await entrarCom2fa('apagar@x.com', 'apagar123');
+
+  let r = await request(app).delete('/api/auth/conta').set('Authorization', `Bearer ${t}`).send({});
+  assert.equal(r.status, 400);
+  r = await request(app).delete('/api/auth/conta').set('Authorization', `Bearer ${t}`).send({ password: 'errada' });
+  assert.equal(r.status, 403, 'palavra-passe errada não apaga (e não termina a sessão)');
+  assert.ok(estado.users.some((u) => u.use_id === novoId));
+
+  r = await request(app).delete('/api/auth/conta').set('Authorization', `Bearer ${t}`).send({ password: 'apagar123' });
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  assert.ok(!estado.users.some((u) => u.use_id === novoId), 'utilizador apagado');
+  assert.ok(!estado.grupos.some((g) => g.use_id === novoId), 'grupos apagados');
+  assert.equal((await request(app).get('/api/auth/eu').set('Authorization', `Bearer ${t}`)).status, 401, 'a sessão deixa de valer');
+  r = await request(app).post('/api/auth/login').send({ email: 'apagar@x.com', password: 'apagar123' });
+  assert.equal(r.status, 401, 'já não é possível entrar');
 });

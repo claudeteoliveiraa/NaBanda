@@ -53,6 +53,14 @@ final List<(RegExp, String)> _padroes = [
 ];
 
 const Map<String, String> _en = {
+  // Eliminar conta
+  'Eliminar conta': 'Delete account',
+  'Eliminar conta?': 'Delete account?',
+  'As tuas moradas, fotografias, grupos e links de partilha são apagados para sempre. Esta ação não pode ser desfeita.': 'Your addresses, photos, groups and share links are deleted forever. This cannot be undone.',
+  'A tua conta e todos os teus dados foram eliminados.': 'Your account and all your data have been deleted.',
+  'Palavra-passe incorreta.': 'Incorrect password.',
+  'Confirma com a tua palavra-passe.': 'Confirm with your password.',
+  'Conta eliminada. Todos os teus dados foram apagados.': 'Account deleted. All your data has been erased.',
   // Matemática: precisão do GPS
   'Como foi calculado': 'How it was calculated',
   'Precisão da localização': 'Location accuracy',

@@ -15,3 +15,7 @@ ios/Flutter/flutter_export_environment.sh
 05_Artefactos/servidor/uploads/*
 !05_Artefactos/servidor/uploads/.gitkeep
 .env
+
+# Ficheiros locais que não vão para o GitHub
+Claude outputs/
+*.mp3

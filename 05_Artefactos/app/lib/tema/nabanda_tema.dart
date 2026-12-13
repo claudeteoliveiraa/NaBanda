@@ -33,15 +33,15 @@ class NB {
   static Color get erroFundo => _m(0xFFFDECEC, 0xFF3A1519);
   static Color get tinta => _m(0xFFFBE3E4, 0xFF3D1B21); // item selecionado, fundo suave
   static Color get desativado => _m(0xFFE9E1DA, 0xFF2E292D);
-  static Color get fundo => _m(0xFFF5F4F7, 0xFF0E0C0E); // fundo dos ecrãs
+  static Color get fundo => _m(0xFFFDF6F1, 0xFF0E0C0E); // Creme do Style Guide (fundo dos ecrãs)
   static Color get bordaSuave => _m(0xFFECE5DF, 0xFF332D32);
   static Color get cinzaClaro => _m(0xFFF7F4F1, 0xFF1A1719);
-  static Color get campo => _m(0xFFEDECF1, 0xFF2A2529); // campos, chips, pílulas cinzentas
-  static Color get campoPremido => _m(0xFFDCDBE2, 0xFF3A343A);
-  static Color get botaoSecundario => _m(0xFFEAE9EF, 0xFF2C272B);
+  static Color get campo => _m(0xFFF4EEE9, 0xFF2A2529); // campos, chips, pílulas cinzentas
+  static Color get campoPremido => _m(0xFFE6DDD5, 0xFF3A343A);
+  static Color get botaoSecundario => _m(0xFFF1EAE4, 0xFF2C272B);
   static Color get aviso => _m(0xFFFFF4D6, 0xFF3A2F12); // caixas de dica (amarelo suave)
-  static Color get chip => _m(0xFFE6E4EB, 0xFF332D32);
-  static Color get linha => _m(0xFFDAD7E0, 0xFF3A3439);
+  static Color get chip => _m(0xFFEFE7E0, 0xFF332D32);
+  static Color get linha => _m(0xFFE3DAD2, 0xFF3A3439);
   static Color get sombra => _m(0x14000000, 0x66000000);
   static Color get avisoBarra => _m(0xFF111111, 0xFF342E33); // fundo das mensagens rápidas (snackbar)
 
@@ -69,10 +69,11 @@ class NB {
   static const double raioBotao = 14, raioCartao = 16, alvo = 48;
 
   // 02 · Tipografia
+  // Display e Título 1 em Poppins a negrito (como na versão de novembro); Playfair só no logótipo
   static TextStyle display({Color? cor}) => GoogleFonts.poppins(
-      fontSize: 30, height: 36 / 30, fontWeight: FontWeight.w700, letterSpacing: -.6, color: cor ?? preto);
+      fontSize: 32, height: 40 / 32, fontWeight: FontWeight.w700, color: cor ?? preto);
   static TextStyle titulo1({Color? cor}) => GoogleFonts.poppins(
-      fontSize: 22, height: 28 / 22, fontWeight: FontWeight.w700, letterSpacing: -.3, color: cor ?? preto);
+      fontSize: 24, height: 32 / 24, fontWeight: FontWeight.w700, color: cor ?? preto);
   static TextStyle marca({Color? cor, double tamanho = 24}) => GoogleFonts.playfairDisplay(
       fontSize: tamanho, height: 1.1, fontWeight: FontWeight.w700, fontStyle: FontStyle.italic, color: cor ?? vermelhoEscuro);
   static TextStyle titulo2({Color? cor}) =>

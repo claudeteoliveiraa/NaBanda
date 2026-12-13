@@ -1,4 +1,6 @@
 const express = require('express');
+const fs = require('fs');
+const path = require('path');
 const bcrypt = require('bcryptjs');
 const db = require('../db');
 const codigos = require('../services/codigos');
@@ -246,6 +248,64 @@ router.post('/sair', autenticar, rota(async (req, res) => {
 router.post('/sair-todos', autenticar, rota(async (req, res) => {
   const n = await sessoes.terminarTodas(req.utilizador.id);
   res.json({ mensagem: `Sessão terminada em ${n} dispositivo(s).`, sessoesTerminadas: n });
+}));
+
+// DELETE /api/auth/conta  { password } -> elimina a conta e todos os dados do utilizador
+// (RGPD, artigo 17.º: direito ao apagamento). Pede a palavra-passe para confirmar.
+router.delete('/conta', autenticar, rota(async (req, res) => {
+  const { password } = req.body || {};
+  if (!password) {
+    throw new ErroApi(400, 'Confirma com a tua palavra-passe.', { campos: { password: 'Indica a palavra-passe.' } });
+  }
+  const u = await procurarPorId(req.utilizador.id);
+  const certa = u && String(u.use_password_hash).startsWith('$2')
+    && await bcrypt.compare(String(password), u.use_password_hash);
+  // 403 (e não 401) para a app não pensar que a sessão expirou
+  if (!certa) throw new ErroApi(403, 'Palavra-passe incorreta.', { campos: { password: 'Palavra-passe incorreta.' } });
+
+  const id = u.use_id;
+  const lista = (v) => (v.length ? v : [0]); // "IN ()" vazio não é SQL válido
+  let ficheiros = [];
+  const ligacao = await db.getConnection();
+  try {
+    await ligacao.beginTransaction();
+    const [minhas] = await ligacao.query('SELECT add_id, loc_id FROM moradadigital WHERE use_id = ?', [id]);
+    const moradas = lista(minhas.map((m) => m.add_id));
+    const locais = lista(minhas.map((m) => m.loc_id));
+    const [partilhas] = await ligacao.query('SELECT sha_id FROM sharing WHERE use_id = ? OR add_id IN (?)', [id, moradas]);
+    const shas = lista(partilhas.map((x) => x.sha_id));
+    const [fotos] = await ligacao.query('SELECT pho_file_path FROM photograph WHERE use_id = ? OR loc_id IN (?)', [id, locais]);
+    ficheiros = fotos.map((f) => f.pho_file_path).filter((c) => String(c).startsWith('/uploads/'));
+
+    // Primeiro o que depende das moradas e partilhas, depois as moradas, por fim o utilizador
+    await ligacao.query('DELETE FROM consultation_history WHERE use_id = ? OR add_id IN (?) OR sha_id IN (?)', [id, moradas, shas]);
+    await ligacao.query('DELETE FROM notification WHERE use_id = ? OR use_origin_id = ? OR add_id IN (?) OR sha_id IN (?)', [id, id, moradas, shas]);
+    await ligacao.query('DELETE FROM report WHERE use_id = ? OR add_id IN (?)', [id, moradas]);
+    await ligacao.query('DELETE FROM evaluation WHERE use_id = ? OR add_id IN (?)', [id, moradas]);
+    await ligacao.query('DELETE FROM sharing WHERE sha_id IN (?)', [shas]);
+    await ligacao.query('DELETE FROM saved_address WHERE use_id = ? OR add_id IN (?)', [id, moradas]);
+    await ligacao.query('DELETE FROM moradareferencia WHERE id_descricao IN (?)', [moradas]);
+    await ligacao.query('DELETE FROM photograph WHERE use_id = ? OR loc_id IN (?)', [id, locais]);
+    await ligacao.query('DELETE FROM moradadigital WHERE use_id = ?', [id]);
+    await ligacao.query(
+      `DELETE FROM location WHERE loc_id IN (?)
+         AND loc_id NOT IN (SELECT loc_id FROM moradadigital)
+         AND loc_id NOT IN (SELECT loc_id FROM photograph)`, [locais]);
+    await ligacao.query('UPDATE address_group SET grp_parent_id = NULL WHERE use_id = ?', [id]);
+    await ligacao.query('DELETE FROM address_group WHERE use_id = ?', [id]);
+    // Sessões e códigos de verificação apagam-se em cascata (ON DELETE CASCADE)
+    await ligacao.query('DELETE FROM user WHERE use_id = ?', [id]);
+    await ligacao.commit();
+  } catch (err) {
+    await ligacao.rollback().catch(() => {});
+    throw err;
+  } finally {
+    ligacao.release();
+  }
+
+  const pasta = path.join(__dirname, '..', 'uploads');
+  for (const c of ficheiros) fs.promises.unlink(path.join(pasta, path.basename(c))).catch(() => {});
+  res.json({ mensagem: 'Conta eliminada. Todos os teus dados foram apagados.' });
 }));
 
 module.exports = router;

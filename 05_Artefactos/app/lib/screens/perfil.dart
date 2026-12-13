@@ -59,6 +59,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
     if (ok) await SessionController.instance.sair(todas: true);
   }
 
+  /// RGPD: o utilizador pode apagar a conta e todos os seus dados.
+  Future<void> eliminarConta() async {
+    final apagada = await showDialog<bool>(context: context, builder: (_) => const _DialogoEliminarConta());
+    if (apagada == true) {
+      await SessionController.instance.sair(aviso: tr('A tua conta e todos os teus dados foram eliminados.'));
+    }
+  }
+
   String quando(DateTime? d) {
     if (d == null) return '';
     final dif = DateTime.now().difference(d);
@@ -284,8 +292,84 @@ class _ProfileScreenState extends State<ProfileScreen> {
             child: Text(tr('Terminar sessão em todos os dispositivos')),
           ),
         ),
+        Center(
+          child: TextButton.icon(
+            style: TextButton.styleFrom(foregroundColor: NB.erro),
+            onPressed: eliminarConta,
+            icon: const Icon(Icons.delete_forever_outlined, size: 18),
+            label: Text(tr('Eliminar conta')),
+          ),
+        ),
         const SizedBox(height: NB.e24),
       ]),
     );
   }
+}
+
+/// Confirmação para eliminar a conta: explica o que é apagado e pede a palavra-passe.
+class _DialogoEliminarConta extends StatefulWidget {
+  const _DialogoEliminarConta();
+
+  @override
+  State<_DialogoEliminarConta> createState() => _DialogoEliminarContaState();
+}
+
+class _DialogoEliminarContaState extends State<_DialogoEliminarConta> {
+  final password = TextEditingController();
+  String? erro;
+  bool aApagar = false;
+
+  @override
+  void dispose() {
+    password.dispose();
+    super.dispose();
+  }
+
+  Future<void> confirmar() async {
+    if (password.text.isEmpty) {
+      setState(() => erro = tr('Indica a palavra-passe.'));
+      return;
+    }
+    setState(() {
+      aApagar = true;
+      erro = null;
+    });
+    try {
+      await ApiService.eliminarConta(password.text);
+      if (mounted) Navigator.pop(context, true);
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          aApagar = false;
+          erro = e is ApiException && e.campos['password'] != null ? e.campos['password'] : mensagemDeErro(e);
+        });
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+        title: Text(tr('Eliminar conta?')),
+        content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(tr('As tuas moradas, fotografias, grupos e links de partilha são apagados para sempre. Esta ação não pode ser desfeita.')),
+          const SizedBox(height: 16),
+          TextField(
+            controller: password,
+            obscureText: true,
+            autofocus: true,
+            decoration: InputDecoration(labelText: tr('Palavra-passe'), errorText: erro),
+            onSubmitted: (_) => confirmar(),
+          ),
+        ]),
+        actions: [
+          TextButton(onPressed: aApagar ? null : () => Navigator.pop(context, false), child: Text(tr('Cancelar'))),
+          TextButton(
+            style: TextButton.styleFrom(foregroundColor: NB.erro),
+            onPressed: aApagar ? null : confirmar,
+            child: aApagar
+                ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
+                : Text(tr('Eliminar')),
+          ),
+        ],
+      );
 }

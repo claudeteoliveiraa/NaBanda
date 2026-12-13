@@ -11,8 +11,8 @@ Licenciatura em Engenharia Informática, 2026-2027, 3.º semestre
 |---|---|
 | Proposta inicial | [Markdown](04_Documentacao_Tecnica/Documentos/proposta-v1.md) · [PDF](04_Documentacao_Tecnica/Documentos/g01-proposta-v1.pdf) |
 | Relatório intermédio | em breve |
-| Relatório final | em breve |
-| Manual do utilizador | em breve |
+| Relatório final | [Markdown](04_Documentacao_Tecnica/Documentos/relatorio-final.md) · [PDF](04_Documentacao_Tecnica/Documentos/g01-relatorio-final.pdf) |
+| Manual do utilizador | [Markdown](04_Documentacao_Tecnica/Documentos/manual_utilizador.md) · [PDF](04_Documentacao_Tecnica/Documentos/manual_utilizador.pdf) |
 | Documentação REST | [documentacao_rest.md](04_Documentacao_Tecnica/documentacao_rest.md) |
 | Diagrama de classes | [diagrama_classes.png](04_Documentacao_Tecnica/diagramas/diagrama_classes.png) |
 | Dicionário de Dados | [dicionario_de_dados.md](04_Documentacao_Tecnica/dicionario_de_dados.md) |

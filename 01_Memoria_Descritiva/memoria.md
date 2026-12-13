@@ -53,10 +53,10 @@ Flutter e Dart; Node.js e Express; MySQL; flutter_map com OpenStreetMap/Esri; ge
 ### 4.4 Estrutura da equipa
 | Elemento | Responsabilidades principais |
 |---|---|
-| Claudete Oliveira | *a preencher* |
-| José Luemba | *a preencher* |
-| Silva Nlenvo | *a preencher* |
-| Subhan Haji | *a preencher* |
+| Claudete Oliveira | Gestão do projeto e GitHub, UX/UI e Figma, app Flutter (com o Subhan), servidor e API REST, matemática (estatística e Monte Carlo), testes, vídeo, poster, relatórios e manual |
+| José Luemba | Apoio nos protótipos no Figma, nos testes de usabilidade e na revisão dos relatórios |
+| Silva Nlenvo | Base de dados MySQL (modelo ER, create, populate, queries) e apoio no servidor |
+| Subhan Haji | App Flutter (ecrãs, GPS e mapas, integração com a API) |
 
 ## 5. Resultados
 

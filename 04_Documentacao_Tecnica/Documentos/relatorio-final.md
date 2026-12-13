@@ -23,12 +23,12 @@ Percentagem do trabalho de cada elemento em cada tarefa principal (cada linha so
 | UX/UI, protótipos e Figma | 55 % | 20 % | 10 % | 15 % |
 | Testes de usabilidade | 55 % | 20 % | 10 % | 15 % |
 | App móvel (Flutter/Dart) | 45 % | 10 % | 10 % | 35 % |
-| Servidor e API REST (Node.js) | 50 % | 5 % | 30 % | 15 % |
+| Servidor e API REST (Node.js) | 25 % | 60 % | 10 % | 5 % |
 | Base de dados (MySQL) | 20 % | 10 % | 60 % | 10 % |
 | Matemática Discreta (estatística e Monte Carlo) | 50 % | 10 % | 15 % | 25 % |
 | Vídeo e poster | 70 % | 10 % | 10 % | 10 % |
 | Relatórios, manual e documentação | 60 % | 20 % | 10 % | 10 % |
-| **Média geral** | **≈ 51 %** | **≈ 14 %** | **≈ 18 %** | **≈ 17 %** |
+| **Média geral** | **≈ 48,5 %** | **≈ 19 %** | **≈ 16,5 %** | **≈ 16 %** |
 
 ## 2. A app e o problema
 
@@ -141,7 +141,7 @@ A BD de exemplo tem **95 registos fictícios**: 4 utilizadores, 6 moradas em 4 p
 | Proposta, Project Charter e WBS (M1) | | ■ | | | | | | Claudete |
 | Protótipos no Figma | | ■ | ■ | | | | | Claudete, José |
 | Modelo ER e BD MySQL | | | ■ | ■ | | | | Silva |
-| Servidor e API REST | | | ■ | ■ | ■ | ■ | | Claudete, Silva |
+| Servidor e API REST | | | ■ | ■ | ■ | ■ | | José |
 | App Flutter (MVC) | | | ■ | ■ | ■ | ■ | ■ | Claudete, Subhan |
 | Relatório intermédio e alfa (M2) | | | | | ■ | | | Claudete |
 | GPS, estatística e Monte Carlo | | | | | ■ | ■ | | Claudete, Subhan |
@@ -173,7 +173,7 @@ A BD de exemplo tem **95 registos fictícios**: 4 utilizadores, 6 moradas em 4 p
 - A comunicação usa **HTTP na rede local** durante o desenvolvimento; a passagem para HTTPS fica para a publicação num servidor.
 - A app não foi publicada nas lojas; é instalada a partir do Android Studio e do Xcode.
 
-**Distribuição do trabalho.** A app foi desenvolvida sobretudo pela Claudete Oliveira e pelo Subhan Haji; a base de dados ficou sobretudo com o Silva Nlenvo; a gestão, o servidor, o vídeo, o poster e a documentação ficaram sobretudo com a Claudete Oliveira; o José Luemba apoiou nos protótipos, nos testes e na revisão dos relatórios (ver tabela da secção 1).
+**Distribuição do trabalho.** A app foi desenvolvida sobretudo pela Claudete Oliveira e pelo Subhan Haji; o servidor e a API REST ficaram sobretudo com o José Luemba; a base de dados com o Silva Nlenvo; a gestão, o vídeo, o poster e a documentação ficaram sobretudo com a Claudete Oliveira (ver tabela da secção 1).
 
 ## 9. Bibliografia
 

@@ -146,7 +146,7 @@ A BD de exemplo tem **95 registos fictícios**: 4 utilizadores, 6 moradas em 4 p
 | Relatório intermédio e alfa (M2) | | | | | ■ | | | Claudete |
 | GPS, estatística e Monte Carlo | | | | | ■ | ■ | | Claudete, Subhan |
 | Grupos, partilha com prazo, 2FA, offline | | | | | | ■ | ■ | Claudete, Subhan |
-| Testes de usabilidade e correções | | | | | ■ | ■ | | Claudete, José |
+| Testes de usabilidade e correções | | | | | ■ | ■ | | Claudete, José, Silva |
 | Vídeo, poster, manual e relatório final (M3) | | | | | | | ■ | Claudete |
 
 ## 8. Auto-avaliação face à proposta inicial
